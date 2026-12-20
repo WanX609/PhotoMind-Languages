@@ -1,0 +1,14 @@
+name: Check language catalogs
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  catalogs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 check.py
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python3 check.py --published

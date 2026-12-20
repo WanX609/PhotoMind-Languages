@@ -1,0 +1,12 @@
+{
+  "$schema": "../manifest.schema.json",
+  "api": 2,
+  "id": "photomind.languages",
+  "version": "1.0.0",
+  "name": "界面语言 · 日语和韩语",
+  "description": "在外观设置中添加日语和韩语。",
+  "languages": [
+    "ja",
+    "ko"
+  ]
+}

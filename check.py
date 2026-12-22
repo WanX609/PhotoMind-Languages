@@ -6,7 +6,6 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "plugins"
-SOURCE = ROOT / "languages"
 TOKEN = re.compile(r"\{[0-9]\}")
 FORBIDDEN = re.compile(r'[{}<>&"|\x00-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]')
 
@@ -22,16 +21,18 @@ def read(path):
     return json.loads(path.read_bytes(), object_pairs_hook=unique)
 
 
-def check(published):
-    manifest = read(SOURCE / "manifest.json")
+def check(published, source, identity, tag=None):
+    manifest = read(source / "manifest.json")
     manifest.pop("$schema", None)
-    if manifest["id"] != "photomind.languages" or manifest["api"] != 2:
+    if manifest["id"] != identity or manifest["api"] != 2:
         raise ValueError("Unexpected plugin identity")
     if manifest.keys() != {"api", "id", "name", "version", "description", "languages"}:
         raise ValueError("Expected a language-only manifest")
-    files = {file.stem: file for file in (SOURCE / "languages").glob("*.json")}
+    files = {file.stem: file for file in (source / "languages").glob("*.json")}
     if sorted(manifest["languages"]) != sorted(files) or not files:
         raise ValueError("Declared languages and catalogs must match")
+    if tag and manifest["languages"] != [tag]:
+        raise ValueError(f"Expected a single {tag} catalog")
     translations = {}
     for tag, file in files.items():
         table = read(file)
@@ -54,7 +55,7 @@ def check(published):
         print(tag, len(table))
     payload = {"manifest": manifest, "translations": translations}
     if published:
-        file = ROOT / "photomind.languages.pmpack"
+        file = ROOT / f"{identity}.pmpack"
         obj = read(file)
         if (
             file.stat().st_size > 256 * 1024
@@ -68,4 +69,8 @@ def check(published):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--published", action="store_true", help="also compare the release file")
-    check(parser.parse_args().published)
+    published = parser.parse_args().published
+    # Keep the original payload available to older clients.
+    check(published, ROOT / "languages", "photomind.languages")
+    for locale in ("ja", "ko"):
+        check(published, ROOT / f"languages-{locale}", f"photomind.languages.{locale}", locale)

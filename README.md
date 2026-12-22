@@ -1,14 +1,16 @@
 # PhotoMind Languages
 
-**日本語 · 한국어** ⸱ [Download signed pack](https://github.com/WanX609/PhotoMind-Languages/releases/latest/download/photomind.languages.pmpack) ⸱ [PhotoMind](https://github.com/WanX609/PhotoMind)
+**[日本語](https://raw.githubusercontent.com/WanX609/PhotoMind-Languages/main/plugins/photomind.languages.ja.pmpack) · [한국어](https://raw.githubusercontent.com/WanX609/PhotoMind-Languages/main/plugins/photomind.languages.ko.pmpack)** ⸱ [PhotoMind](https://github.com/WanX609/PhotoMind)
 
-The official Japanese and Korean interface pack for PhotoMind on Windows. One download adds both languages. The host already includes English and Simplified Chinese. macOS ships its own smaller set of native resources and follows your app language in System Settings.
+Install either language independently. English and Simplified Chinese are included in PhotoMind. macOS ships native translations and follows the app language in System Settings.
 
-### Windows · PhotoMind 0.18.0+
+### Windows
 
-1. Open **Plugins** with **Ctrl+Shift+X**. Download the language pack, review its publisher and install it. Offline, use **Install from file** and select `photomind.languages.pmpack`.
-2. Click **Enable**, then **Display language**. Choose 日本語 or 한국어 and reopen PhotoMind.
-3. Check for updates or roll back in **Plugins**. Only the next launch uses the new translation, so a painting in progress stays open.
+1. Open **Plugins** with **Ctrl+Shift+X**. Pick 日本語 or 한국어, review the publisher and install. Offline, use **Install from file** with the corresponding signed file above.
+2. Click **Enable**, then **Display language**. Choose the language and reopen PhotoMind.
+3. Use **Plugins** to check for updates or roll back each language. New text takes effect at the next launch and never interrupts a painting.
+
+**Older clients** that show one combined entry can keep the [Japanese and Korean pack](https://raw.githubusercontent.com/WanX609/PhotoMind-Languages/main/plugins/photomind.languages.pmpack). On hosts with separate entries, a single-language pack takes priority only for its language. The combined pack can continue to supply the other one. Install and enable the replacement before removing the old pack.
 
 **日本語**　「プラグイン」で言語パックをインストールし、有効にします。「設定 → 外観 → 表示言語」で「日本語」を選び、PhotoMind を再起動してください。
 
@@ -18,12 +20,12 @@ The official Japanese and Korean interface pack for PhotoMind on Windows. One do
 
 ### What gets installed
 
-The package contains a manifest and two UTF-8 message catalogs. It has no worker, commands, network access or document permissions. PhotoMind verifies the publisher signature. At startup it selects one translation and uses English for missing entries. It does not rewrite existing layer names, artwork, history, Agent instructions or file paths.
+Each package contains a manifest and one UTF-8 message catalog. It has no worker, commands, network access or document permissions. PhotoMind verifies the publisher signature. At startup it selects one translation and uses English for missing entries. It does not rewrite existing layer names, artwork, history, Agent instructions or file paths.
 
 ### Contribute
 
-Edit [Japanese](plugins/languages/languages/ja.json) or [Korean](plugins/languages/languages/ko.json) and run `python check.py` with Python 3.10+. Keep each Chinese source key and all numbered placeholders. Placeholders can move to fit the grammar. Use plain text and short labels. For context, see the [host localization guide](https://github.com/WanX609/PhotoMind/blob/main/docs/LOCALIZATION.md).
+Edit [Japanese](plugins/languages-ja/languages/ja.json) or [Korean](plugins/languages-ko/languages/ko.json) and run `python check.py` with Python 3.10+. Keep each Chinese source key and all numbered placeholders. Placeholders can move to fit the grammar. Use plain text and short labels. For context, see the [host localization guide](https://github.com/WanX609/PhotoMind/blob/main/docs/LOCALIZATION.md).
 
-Send source edits only. The maintainer uses the [host packer](https://github.com/WanX609/PhotoMind/blob/main/scripts/pack_plugin.py) and signs the release outside the repository. `python check.py --published` compares the checked-in package with both catalogs. PhotoMind verifies the signature during installation.
+Send source edits only. The maintainer uses the [host packer](https://github.com/WanX609/PhotoMind/blob/main/scripts/pack_plugin.py) and signs the release outside the repository. `python check.py --published` compares each checked-in package with its source. PhotoMind verifies the signature during installation.
 
 [MIT](LICENSE)

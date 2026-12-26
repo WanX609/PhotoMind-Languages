@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "api": 2,
   "id": "photomind.languages.ja",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "name": "界面语言 · 日本語",
   "description": "在外观设置中添加日语。",
   "languages": [

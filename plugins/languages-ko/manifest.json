@@ -2,7 +2,7 @@
   "$schema": "../manifest.schema.json",
   "api": 2,
   "id": "photomind.languages.ko",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "name": "界面语言 · 한국어",
   "description": "在外观设置中添加韩语。",
   "languages": [
